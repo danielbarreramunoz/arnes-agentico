@@ -1,0 +1,12 @@
+# Registro central de modelos por rol
+# El orquestador (modelo principal) no se fija aquí: es el que elijas en cada sesión.
+# Los workers sí: así solo actualizas este archivo cuando un modelo gratis cambia.
+
+roles:
+  explore: "opencode/beam-free#low"
+  check: "opencode/beam-free#low"
+
+# Última revisión: 2026-10-25
+# Cómo revisar (comando /sync-modelos):
+#   opencode api get /api/models  (o ver lista en el TUI con /models)
+# Si un modelo deja de existir, sustitúyelo aquí y commitea.
