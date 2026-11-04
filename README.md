@@ -24,7 +24,9 @@ El submódulo exige un repo git: se instala **donde vive el `.git`**.
 
 - **Un repo** (ej. la-pica): todo en la raíz. Nada va al `.gitignore`:
   el submódulo se trackea como gitlink, y los agentes (symlink o copia)
-  son archivos normales versionados.
+  son archivos normales versionados. Verifícalo con
+  `git check-ignore .harness opencode.jsonc .opencode/agents/explorar.md .opencode/agents/verificar.md`
+  (no debe listar nada); si el agente propone ignorarlos, dile que no.
 - **Contenedor con varios repos** (ej. front/ y back con su propio repo):
   el contenedor no es repo, así que se instala **en cada repo** por
   separado. Cada uno fija su versión del arnés y tiene su `AGENTS.md`.
