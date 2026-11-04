@@ -99,6 +99,27 @@ heredan vía symlink/submódulo.
 2. El subagente `explorar` aparece disponible (symlink OK).
 3. `git status --short` en el proyecto no muestra `.harness/` modificado.
 
+## Prompt para conectar un proyecto nuevo
+
+Pégale esto a un agente en el proyecto nuevo (ajusta la ruta del arnés si
+corre en otra máquina):
+
+```text
+Conecta el arnés agéntico siguiendo <ruta-al-arnes>/README.md
+(sección "Conectar un proyecto"):
+
+1. Añade el submódulo en `.harness` (URL https).
+2. En `opencode.jsonc` agrega `instructions` con `./.harness/AGENTS.md`
+   (conserva las locales) y `plugins` con el plugin harness.
+3. Agentes `explorar`/`verificar`: intenta symlink; si no hay permisos,
+   copia con la cabecera de sync que indica el README.
+4. Lo específico del proyecto (stack, skills, hooks) va en su `AGENTS.md`
+   y `.opencode/` propios, nunca en `.harness/`.
+5. Verifica con la checklist del README y haz commit local (sin push).
+
+Si algo del README no cuadra con este proyecto, dilo antes de improvisar.
+```
+
 ## Estructura del arnés
 
 - `AGENTS.md` — principios globales.
