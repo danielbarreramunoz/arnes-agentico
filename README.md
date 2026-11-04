@@ -63,10 +63,10 @@ ln -s ../../.harness/.opencode/agents/verificar.md .opencode/agents/verificar.md
 ```
 
 ```bat
-:: Windows (cmd como admin)
+:: Windows (cmd como admin, desde la raíz del repo)
 mkdir .opencode\agents
-mklink .opencode\agents\explorar.md ..\.harness\.opencode\agents\explorar.md
-mklink .opencode\agents\verificar.md ..\.harness\.opencode\agents\verificar.md
+mklink .opencode\agents\explorar.md ..\..\.harness\.opencode\agents\explorar.md
+mklink .opencode\agents\verificar.md ..\..\.harness\.opencode\agents\verificar.md
 ```
 
 Sin admin en Windows no hay symlink: copiar los dos archivos a
