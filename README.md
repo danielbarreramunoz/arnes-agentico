@@ -18,6 +18,17 @@ de ningún dominio.
 Regla: el arnés **no** acumula skills, hooks ni reglas de un dominio
 (ej. EdTech). Si algo solo sirve a un proyecto, vive en ese proyecto.
 
+## Dónde instalar (uno o varios repos)
+
+El submódulo exige un repo git: se instala **donde vive el `.git`**.
+
+- **Un repo** (ej. la-pica): todo en la raíz. Nada va al `.gitignore`:
+  el submódulo se trackea como gitlink, y los agentes (symlink o copia)
+  son archivos normales versionados.
+- **Contenedor con varios repos** (ej. front/ y back con su propio repo):
+  el contenedor no es repo, así que se instala **en cada repo** por
+  separado. Cada uno fija su versión del arnés y tiene su `AGENTS.md`.
+
 ## Conectar un proyecto (submódulo)
 
 1. Añadir el arnés como submódulo:
@@ -108,6 +119,9 @@ corre en otra máquina):
 Conecta el arnés agéntico siguiendo <ruta-al-arnes>/README.md
 (sección "Conectar un proyecto"):
 
+0. Detecta el layout: si la carpeta actual es un repo (tiene `.git`),
+   instala aquí. Si contiene subcarpetas con su propio repo (front/back),
+   instala en CADA repo, no en el contenedor.
 1. Añade el submódulo en `.harness` (URL https).
 2. En `opencode.jsonc` agrega `instructions` con `./.harness/AGENTS.md`
    (conserva las locales) y `plugins` con el plugin harness.
