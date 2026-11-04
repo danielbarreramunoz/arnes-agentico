@@ -20,23 +20,29 @@ Regla: el arnés **no** acumula skills, hooks ni reglas de un dominio
 
 ## Dónde instalar (uno o varios repos)
 
-El submódulo exige un repo git: se instala **donde vive el `.git`**.
+El arnés es personal: vive como clon local **ignorado** en cada repo donde
+trabajas. Se instala **donde vive el `.git`**.
 
-- **Un repo** (ej. la-pica): todo en la raíz. Nada va al `.gitignore`:
-  el submódulo se trackea como gitlink, y los agentes (symlink o copia)
-  son archivos normales versionados. Verifícalo con
-  `git check-ignore .harness opencode.jsonc .opencode/agents/explorar.md .opencode/agents/verificar.md`
-  (no debe listar nada); si el agente propone ignorarlos, dile que no.
+- **Un repo** (ej. la-pica): todo en la raíz. `.harness/` va al `.gitignore`
+  (no se sube: es solo tuyo); `opencode.jsonc` y las copias de agentes sí se
+  versionan. Verifícalo con
+  `git check-ignore .harness` (debe listarlo) y
+  `git check-ignore opencode.jsonc .opencode/agents/explorar.md .opencode/agents/verificar.md`
+  (no debe listar nada).
 - **Contenedor con varios repos** (ej. front/ y back con su propio repo):
   el contenedor no es repo, así que se instala **en cada repo** por
-  separado. Cada uno fija su versión del arnés y tiene su `AGENTS.md`.
+  separado. Cada uno tiene su clon ignorado y su `AGENTS.md`.
 
-## Conectar un proyecto (submódulo)
+Sin el clon local, las referencias al arnés quedan inertes (OpenCode avisa
+de paths faltantes pero el proyecto sigue funcionando con lo propio).
 
-1. Añadir el arnés como submódulo:
+## Conectar un proyecto (clon ignorado)
+
+1. Clonar el arnés e ignorarlo (no es submódulo: no debe subirse):
 
 ```sh
-git submodule add https://github.com/danielbarreramunoz/arnes-agentico.git .harness
+git clone https://github.com/danielbarreramunoz/arnes-agentico.git .harness
+echo ".harness/" >> .gitignore
 ```
 
 2. En el `opencode.jsonc` del proyecto, referenciarlo (no copiarlo):
@@ -73,14 +79,13 @@ mklink .opencode\agents\verificar.md ..\..\.harness\.opencode\agents\verificar.m
 
 Sin admin en Windows no hay symlink: copiar los dos archivos a
 `.opencode/agents/` con una cabecera que indique la fuente
-(`Copia de .harness/...`) y recopiar tras cada
-`git submodule update --remote .harness`.
+(`Copia de .harness/...`) y recopiar tras cada `git -C .harness pull`.
 
 4. Lo propio del proyecto vive en el proyecto:
 
 ```text
 mi-proyecto/
-├── .harness/              # submódulo (no se edita aquí)
+├── .harness/              # clon local ignorado (no se sube ni se edita aquí)
 ├── AGENTS.md              # stack + reglas del equipo
 ├── opencode.jsonc         # referencia al arnés (paso 2)
 └── .opencode/
@@ -97,20 +102,18 @@ arnés.
 ## Actualizar el arnés en un proyecto
 
 ```sh
-git submodule update --remote .harness
-git add .harness
-git commit -m "chore(harness): actualiza arnés"
+git -C .harness pull
 ```
 
-`/sync-modelos` se ejecuta desde el repo del arnés (actualiza
-`config/modelos.yaml` + `model:` de los agentes) y todos los proyectos lo
-heredan vía symlink/submódulo.
+Nada que commitear: `.harness/` está ignorado. `/sync-modelos` se ejecuta
+desde el clon del arnés (actualiza `config/modelos.yaml` + `model:` de los
+agentes) y cada proyecto lo hereda vía symlink/copia.
 
 ## Verificar que la conexión funciona
 
 1. `/plan prueba` responde con plan numerado (comando del arnés).
-2. El subagente `explorar` aparece disponible (symlink OK).
-3. `git status --short` en el proyecto no muestra `.harness/` modificado.
+2. El subagente `explorar` aparece disponible (symlink/copia OK).
+3. `git check-ignore .harness` lista `.harness` (ignorado, no se sube).
 
 ## Prompt para conectar un proyecto nuevo
 
@@ -124,7 +127,8 @@ Conecta el arnés agéntico siguiendo <ruta-al-arnes>/README.md
 0. Detecta el layout: si la carpeta actual es un repo (tiene `.git`),
    instala aquí. Si contiene subcarpetas con su propio repo (front/back),
    instala en CADA repo, no en el contenedor.
-1. Añade el submódulo en `.harness` (URL https).
+1. Clona el arnés en `.harness` (URL https) y agrégalo al `.gitignore`:
+   es personal, no debe subirse.
 2. En `opencode.jsonc` agrega `instructions` con `./.harness/AGENTS.md`
    (conserva las locales) y `plugins` con el plugin harness.
 3. Agentes `explorar`/`verificar`: intenta symlink; si no hay permisos,

@@ -4,7 +4,7 @@
 
 1. **Principios** (`AGENTS.md`): no cambian por proyecto.
 2. **Harness** (este repo, standalone): comandos, agentes, hooks base, registro de modelos. Sin skills ni reglas de dominio.
-3. **Proyecto**: stack, reglas del equipo, secretos, skills y hooks de su dominio. Consume el harness por referencia (submódulo + `opencode.jsonc`), no lo duplica ni lo ensucia.
+3. **Proyecto**: stack, reglas del equipo, secretos, skills y hooks de su dominio. Consume el harness por referencia (clon local ignorado `.harness/` + `opencode.jsonc`), no lo duplica ni lo ensucia.
 4. **Ejecución**: harness + contexto del proyecto + prompt.
 
 ## Roles y modelos
