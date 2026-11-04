@@ -7,8 +7,8 @@ description: Revisa si los modelos worker siguen vigentes en la lista gratuita (
 Compara `config/modelos.yaml` con los modelos disponibles hoy:
 
 1. Lee `config/modelos.yaml` y anota los modelos asignados a cada rol.
-2. Consulta la lista actualizada de modelos disponibles ejecutando `opencode models list` (o revisando `/models` en TUI).
-3. Filtra la lista para identificar los modelos etiquetados como **gratuitos / free** (ej. `beam-free`, `deepseek-v4-flash-free`, `nemotron`, etc.).
+2. Consulta la lista con `opencode models` (no `models list`) y con `/models` en TUI.
+3. Filtra TODOS los gratuitos: prefijos `opencode/*` (Zen) y `opencode-go/*` (Go), por sufijo `*-free` Y por etiqueta `Free` en TUI aunque no tenga sufijo (ej. `big-pickle`, `gemini-4-argon`). No limites a Go ni a un solo prefijo.
 4. Para cada rol (`explore`, `check`), clasifica el estado actual:
    - **Vigente:** El modelo asignado sigue activo y operativo.
    - **Deprecado / No disponible:** El modelo ya no figura en la lista.

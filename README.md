@@ -1,32 +1,110 @@
 # Arnés agéntico personal
 
 Sistema operativo personal para trabajar con agentes (OpenCode V2).
-Los proyectos consumen este repo; aquí vive el *cómo trabajo*, no el código.
+Este repo vive **solo, por fuera** de los proyectos. Cada proyecto se conecta
+a él por referencia; aquí vive el *cómo trabajo*, no el código ni las reglas
+de ningún dominio.
 
-## Estructura
+## Qué es base y qué es del proyecto
 
-- `AGENTS.md` — principios globales (idioma, estilo, reglas).
-- `.opencode/commands/` — comandos slash (`/plan`, `/ejecutar`, `/revisar`, `/sync-modelos`).
-- `.opencode/agents/` — subagentes worker (usan modelos baratos).
-- `.opencode/plugins/harness/` — hooks (automatización por eventos).
-- `config/modelos.yaml` — registro central: qué modelo usa cada rol.
-- `docs/` — mapa mental y guías.
+| Arnés (este repo) | Proyecto (tu código) |
+|---|---|
+| `AGENTS.md` (principios) | Su propio `AGENTS.md` (stack, convenciones, secretos) |
+| Comandos base: `/plan`, `/ejecutar`, `/revisar`, `/sync-modelos` (vía plugin) | Sus propios comandos en `.opencode/commands/` |
+| Agentes `explorar`, `verificar` + `config/modelos.yaml` | Sus propios agentes/skills si necesita otros |
+| Plugin `harness` (hook de contexto) | Sus propios plugins/hooks de dominio |
+| `docs/ejemplos/` (plantillas para copiar) | Skills y hooks reales en `.opencode/` |
 
-## Uso en un proyecto
+Regla: el arnés **no** acumula skills, hooks ni reglas de un dominio
+(ej. EdTech). Si algo solo sirve a un proyecto, vive en ese proyecto.
 
-Opción recomendada (submódulo):
+## Conectar un proyecto (submódulo)
+
+1. Añadir el arnés como submódulo:
 
 ```sh
-git submodule add git@github.com:danielbarreramunoz/arnes-agentico.git .harness
+git submodule add https://github.com/danielbarreramunoz/arnes-agentico.git .harness
 ```
 
-Luego en el proyecto, referencia lo necesario en su `opencode.jsonc`:
+2. En el `opencode.jsonc` del proyecto, referenciarlo (no copiarlo):
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": [".harness/AGENTS.md"]
+  "instructions": ["./.harness/AGENTS.md"],
+  "plugins": ["./.harness/.opencode/plugins/harness"]
 }
 ```
 
-O copia `.opencode/` del harness al proyecto con `scripts/sync.sh` (pendiente).
+Esto da al proyecto: principios base + hook de contexto + los 4 comandos
+base (`/plan`, `/ejecutar`, `/revisar`, `/sync-modelos`), sin duplicar
+archivos. Los comandos llegan vía plugin; por eso no hay que copiar
+`.opencode/commands/`.
+
+3. Agentes `explorar` / `verificar`: la API de plugins no permite
+registrar agentes, así que se enlazan con symlink (una vez por proyecto):
+
+```sh
+# Linux/macOS
+mkdir -p .opencode/agents
+ln -s ../../.harness/.opencode/agents/explorar.md .opencode/agents/explorar.md
+ln -s ../../.harness/.opencode/agents/verificar.md .opencode/agents/verificar.md
+```
+
+```bat
+:: Windows (cmd como admin)
+mkdir .opencode\agents
+mklink .opencode\agents\explorar.md ..\.harness\.opencode\agents\explorar.md
+mklink .opencode\agents\verificar.md ..\.harness\.opencode\agents\verificar.md
+```
+
+Sin admin en Windows no hay symlink: copiar los dos archivos a
+`.opencode/agents/` con una cabecera que indique la fuente
+(`Copia de .harness/...`) y recopiar tras cada
+`git submodule update --remote .harness`.
+
+4. Lo propio del proyecto vive en el proyecto:
+
+```text
+mi-proyecto/
+├── .harness/              # submódulo (no se edita aquí)
+├── AGENTS.md              # stack + reglas del equipo
+├── opencode.jsonc         # referencia al arnés (paso 2)
+└── .opencode/
+    ├── agents/            # symlinks al arnés + agentes propios
+    ├── commands/          # solo comandos propios
+    ├── skills/            # skills de su dominio (ver docs/ejemplos/)
+    └── plugins/           # plugins/hooks de su dominio
+```
+
+Ejemplo de skill de dominio: `docs/ejemplos/skills/decreto67-rules-SKILL.md`.
+Se copia al proyecto en `.opencode/skills/<id>/SKILL.md`, no se usa desde el
+arnés.
+
+## Actualizar el arnés en un proyecto
+
+```sh
+git submodule update --remote .harness
+git add .harness
+git commit -m "chore(harness): actualiza arnés"
+```
+
+`/sync-modelos` se ejecuta desde el repo del arnés (actualiza
+`config/modelos.yaml` + `model:` de los agentes) y todos los proyectos lo
+heredan vía symlink/submódulo.
+
+## Verificar que la conexión funciona
+
+1. `/plan prueba` responde con plan numerado (comando del arnés).
+2. El subagente `explorar` aparece disponible (symlink OK).
+3. `git status --short` en el proyecto no muestra `.harness/` modificado.
+
+## Estructura del arnés
+
+- `AGENTS.md` — principios globales.
+- `.opencode/plugins/harness/index.ts` — hook + registro de comandos base.
+- `.opencode/commands/` — fuente de verdad de los comandos (el plugin la duplica).
+- `.opencode/agents/` — `explorar`, `verificar` (modelos baratos).
+- `config/modelos.yaml` — qué modelo usa cada rol worker.
+- `docs/mapa-mental.md` — modelo de capas y roles.
+- `docs/ejemplos/` — plantillas de proyecto (skills de dominio, etc.).
