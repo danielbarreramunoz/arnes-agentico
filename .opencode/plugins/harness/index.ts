@@ -40,7 +40,7 @@ export default Plugin.define({
           await ctx.session.prompt({
             ...prompt,
             sessionID,
-            text: `Para ${prompt.text}:\n\n1. Implementa solo lo pedido, sin extras.\n2. Si tocas más de 2 archivos o algo es ambiguo, para y pregunta.\n3. Al terminar, delega la verificación al subagente \`verificar\` si está disponible; si no, ejecuta tú el chequeo mínimo (build/test/lint).\n4. Resume en 5 líneas: qué cambió, cómo se verificó, qué falta.`,
+            text: `Para ${prompt.text}:\n\n0. Pre-chequeo de entorno (antes de culpar al código): verifica \`node -v\`, package manager + lockfile (no mezclar npm/pnpm), y mismatch de tooling (ej. ESLint 4 instalado vs flat config v9, tsc disponible). Si el fallo es de entorno, repórtalo como tal.\n1. Implementa solo lo pedido, sin extras.\n2. Alcance: si tocas más de 3 archivos, hay ambigüedad, cambio de API pública o migración de BD, propón plan breve y espera confirmación. (3 archivos tipo DTO+servicio+vista no requieren parar.)\n3. Al terminar, delega la verificación al subagente \`verificar\` (tool \`subagent\` con \`agent=verificar\`); si la herramienta solo lista \`explore\`/\`general\`, ejecuta tú el chequeo mínimo y declara \`fallback: verificación directa (verificar no listado)\`.\n4. Chequeos: corre build y tests del scope tocado. En frontend, \`tsc --noEmit\` es el mínimo. Para builds largos usa timeout amplio (300000 ms). Reporte obligatorio: build (comando+resultado), tests (comando+resultado), no corrido (qué y por qué), migraciones (\`migration:run\` pendiente si hay cambios en \`migrations/\`). En Windows/PowerShell sigue \`docs/windows-powershell.md\`.\n5. Resumen final en 5 líneas con campos fijos: 1. Qué cambió: / 2. Cómo se verificó: / 3. Qué no se corrió y por qué: / 4. Qué falta / riesgos: / 5. Migraciones o pendientes:.`,
             delivery,
           })
         },
@@ -52,7 +52,7 @@ export default Plugin.define({
           await ctx.session.prompt({
             ...prompt,
             sessionID,
-            text: `Revisa los cambios actuales (\`git diff\` y \`git status\`):\n\n1. Lista hallazgos por severidad con \`archivo:línea\`.\n2. Señala lo que rompe los principios de \`AGENTS.md\`.\n3. Indica qué test o chequeo falta.\n4. No modifiques nada.\n\nContexto extra: ${prompt.text}`,
+            text: `Revisa los cambios actuales (\`git diff\` y \`git status\`):\n\n1. Pre-chequeo de entorno: si hay fallos de tooling (versión ESLint vs config, lockfile mezclado, \`tsc\` ausente), dilo primero.\n2. Reporta hallazgos SOLO en este formato (uno por fila): \`| Severidad (alta/media/baja) | archivo:línea | hallazgo | principio AGENTS.md violado | chequeo faltante |\`. Si no hay hallazgos, escribe \`Sin hallazgos.\`.\n3. Principios: cita el número de \`AGENTS.md\` (ej. \`P5\`); si no viola ninguno, pon \`—\`.\n4. Cierra con 2 líneas: \`Chequeos sugeridos:\` (build/test/lint/\`tsc --noEmit\` mínimo en frontend, timeout 300000 ms en builds largos) y \`Migraciones:\` (\`migration:run\` pendiente si hay cambios en \`migrations/\`, o \`n/a\`).\n5. No modifiques nada.\n\nContexto extra: ${prompt.text}`,
             delivery,
           })
         },
