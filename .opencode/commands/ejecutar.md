@@ -13,6 +13,7 @@ Para $ARGUMENTS:
    - Tests: comando + resultado.
    - No corrido: qué chequeo se omitió y por qué (ej. sin suite en el repo, solo lectura).
    - Migraciones: si `git status --short` muestra `migrations/`, recuerda `migration:run` pendiente.
+   - Embudo backend (P9): si tocas endpoint/controller/servicio/repo/DTO/migración, valida `docs/backend-funnel.md` y reporta qué pasos aplican y cuáles no (y por qué).
    - En Windows/PowerShell sigue `docs/windows-powershell.md` (comillas en rutas con paréntesis, sin `tail`, etc.).
 5. Resumen final en 5 líneas con campos fijos:
    1. Qué cambió:

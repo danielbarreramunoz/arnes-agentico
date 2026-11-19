@@ -8,3 +8,4 @@
 6. No mezcles lockfiles: si el proyecto usa npm, no introduzcas pnpm (y viceversa).
 7. Commits pequeños y descriptivos. Nunca hagas `git push` sin permiso explícito.
 8. Lo de un solo dominio (menús, RBAC, reglas de negocio) vive en el proyecto, no en el arnés (ver `docs/decision-arnes-vs-proyecto.md`).
+9. Si tocas backend (endpoint, DTO, servicio, repo, migración), valida `docs/backend-funnel.md` (P9).

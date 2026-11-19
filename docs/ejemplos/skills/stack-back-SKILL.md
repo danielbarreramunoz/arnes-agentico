@@ -16,6 +16,7 @@ Usar cuando toques backend ([COMPLETAR: Nest + versión, ORM]) o haya cambios en
 ## Convenciones
 - [COMPLETAR: 2-3 reglas, ej. DTO en `src/.../dto`, entidades no exponen columnas internas, migraciones solo via CLI del ORM]
 - Cambio de API pública o migración de BD → `/ejecutar` exige confirmar plan (umbral >3 archivos).
+- Embudo obligatorio del arnés: valida `docs/backend-funnel.md` (P9) y no lo dupliques aquí; lo específico del dominio vive en esta skill.
 
 ## Chequeos (en este orden)
 1. Build con timeout amplio: `[COMPLETAR: ej. nest build]` (300000 ms; un timeout corto no es un fallo).
