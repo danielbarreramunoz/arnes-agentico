@@ -147,7 +147,7 @@ Si algo del README no cuadra con este proyecto, dilo antes de improvisar.
 - `.opencode/commands/` — fuente de verdad de los comandos (el plugin la duplica).
 - `.opencode/agents/` — `explorar`, `verificar` (modelos baratos).
 - `config/modelos.yaml` — qué modelo usa cada rol worker.
-- `docs/mapa-mental.md` — modelo de capas y roles.
+- `docs/mapa-mental.md` — modelo de capas, flujo de trabajo, aprobaciones y responsabilidades del plugin.
 - `docs/windows-powershell.md` — guía Windows/PowerShell (paréntesis, `tail`, symlinks).
 - `docs/decision-arnes-vs-proyecto.md` — checklist qué va al arnés vs al proyecto.
 - `docs/ejemplos/` — plantillas de proyecto (skills de dominio, etc.).
