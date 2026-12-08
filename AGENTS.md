@@ -10,3 +10,4 @@
 8. Lo de un solo dominio (menús, RBAC, reglas de negocio) vive en el proyecto, no en el arnés (ver `docs/decision-arnes-vs-proyecto.md`).
 9. Si tocas backend (endpoint, DTO, servicio, repo, migración), valida `docs/backend-funnel.md` (P9).
 10. Antes de acciones destructivas o irreversibles (borrar datos, reset/clean, migrar una BD compartida, desplegar o cambiar accesos/secretos), explica el alcance y espera confirmación explícita. Nunca muestres valores de secretos en respuestas o logs: redáctalos.
+11. Todo plan externo (ChatGPT, Gemini u otra IA) se valida contra el repo con `/aterrizar` antes de ejecutar: nada se implementa sin veredicto válido/parcial y plan adaptado con evidencia `archivo:línea`.

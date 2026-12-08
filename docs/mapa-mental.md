@@ -9,7 +9,9 @@
 
 ## Flujo de trabajo
 
-El flujo normal es **entender → planificar → implementar → verificar → revisar → cerrar**. No todas las tareas necesitan todos los comandos, pero los cambios de código deben terminar con una verificación adecuada y un reporte claro.
+El flujo normal es **aterrizar → planificar → implementar → verificar → revisar → cerrar**. Si el plan viene de fuera (ChatGPT/Gemini), siempre empieza en **aterrizar (`/aterrizar`)** (P11); `/plan` solo se usa cuando el plan nace aquí. No todas las tareas necesitan todos los comandos, pero los cambios de código deben terminar con una verificación adecuada y un reporte claro.
+
+1. **Aterrizar (`/aterrizar`)**: valida un plan externo contra el repo (usa `explorar`). No edita archivos. Devuelve veredicto válido/parcial/inválido + divergencias con evidencia `archivo:línea` + plan adaptado. Lo no encontrado se marca como posible alucinación, nunca se inventa.
 
 1. **Entender**: el orquestador inspecciona el contexto mínimo relevante. Puede usar `explorar`, que solo lee y busca; debe señalar lo que no encontró en lugar de inventarlo.
 2. **Planificar (`/plan`)**: explora lo mínimo necesario, propone pasos pequeños, riesgos y cómo verificar cada paso. No edita archivos y termina pidiendo qué paso ejecutar.
@@ -35,7 +37,7 @@ El flujo normal es **entender → planificar → implementar → verificar → r
 
 ## Comandos, plugin y mantenimiento
 
-- El plugin `.opencode/plugins/harness/index.ts` inyecta la instrucción breve de contexto y registra `/plan`, `/ejecutar`, `/revisar` y `/sync-modelos`.
+- El plugin `.opencode/plugins/harness/index.ts` inyecta la instrucción breve de contexto y registra `/plan`, `/aterrizar`, `/ejecutar`, `/revisar` y `/sync-modelos`.
 - `.opencode/commands/*.md` documenta los comandos; sus instrucciones también están duplicadas como plantillas dentro del plugin para que los proyectos las reciban al cargarlo. Al cambiar un comando, actualizar ambas representaciones y compararlas.
 - `explorar` y `verificar` se configuran como archivos de agente en `.opencode/agents/`; los proyectos los enlazan o copian según `README.md`.
 - El plugin actual no ejecuta tests automáticamente ni bloquea operaciones destructivas o `git push`: la verificación y las aprobaciones se solicitan mediante el workflow, y el proyecto puede añadir controles técnicos propios.

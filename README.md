@@ -10,7 +10,7 @@ de ningún dominio.
 | Arnés (este repo) | Proyecto (tu código) |
 |---|---|
 | `AGENTS.md` (principios) | Su propio `AGENTS.md` (stack, convenciones, secretos) |
-| Comandos base: `/plan`, `/ejecutar`, `/revisar`, `/sync-modelos` (vía plugin) | Sus propios comandos en `.opencode/commands/` |
+| Comandos base: `/plan`, `/aterrizar`, `/ejecutar`, `/revisar`, `/sync-modelos` (vía plugin) | Sus propios comandos en `.opencode/commands/` |
 | Agentes `explorar`, `verificar` + `config/modelos.yaml` | Sus propios agentes/skills si necesita otros |
 | Plugin `harness` (hook de contexto) | Sus propios plugins/hooks de dominio |
 | `docs/ejemplos/` (plantillas para copiar) | Skills y hooks reales en `.opencode/` |
@@ -55,8 +55,8 @@ echo ".harness/" >> .gitignore
 }
 ```
 
-Esto da al proyecto: principios base + hook de contexto + los 4 comandos
-base (`/plan`, `/ejecutar`, `/revisar`, `/sync-modelos`), sin duplicar
+Esto da al proyecto: principios base + hook de contexto + los 5 comandos
+base (`/plan`, `/aterrizar`, `/ejecutar`, `/revisar`, `/sync-modelos`), sin duplicar
 archivos. Los comandos llegan vía plugin; por eso no hay que copiar
 `.opencode/commands/`.
 
@@ -111,7 +111,8 @@ agentes) y cada proyecto lo hereda vía symlink/copia.
 
 ## Verificar que la conexión funciona
 
-1. `/plan prueba` responde con plan numerado (comando del arnés).
+1. `/aterrizar docs/specs/<tema>.md` valida un plan externo contra el repo (comando del arnés).
+2. `/plan prueba` responde con plan numerado (comando del arnés).
 2. El subagente `explorar` aparece disponible (symlink/copia OK).
 3. `git check-ignore .harness` lista `.harness` (ignorado, no se sube).
 
@@ -150,4 +151,4 @@ Si algo del README no cuadra con este proyecto, dilo antes de improvisar.
 - `docs/mapa-mental.md` — modelo de capas, flujo de trabajo, aprobaciones y responsabilidades del plugin.
 - `docs/windows-powershell.md` — guía Windows/PowerShell (paréntesis, `tail`, symlinks).
 - `docs/decision-arnes-vs-proyecto.md` — checklist qué va al arnés vs al proyecto.
-- `docs/ejemplos/` — plantillas de proyecto (skills de dominio, etc.).
+- `docs/ejemplos/` — plantillas de proyecto (skills de dominio, `specs/plan-externo.md`, etc.).

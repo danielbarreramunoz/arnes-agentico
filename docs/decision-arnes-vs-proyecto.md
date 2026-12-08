@@ -6,7 +6,7 @@ Va al **arnés** (este repo) solo si cumple TODO:
 
 - [ ] Sirve a ≥2 dominios distintos (no solo a un proyecto).
 - [ ] No nombra dominio, tabla, menú, rol ni RBAC concreto.
-- [ ] Es principio, comando base (`/plan`, `/ejecutar`, `/revisar`), agente worker o guía de entorno (ej. Windows/PowerShell).
+- [ ] Es principio, comando base (`/plan`, `/aterrizar`, `/ejecutar`, `/revisar`), agente worker o guía de entorno (ej. Windows/PowerShell).
 
 Va al **proyecto** si cumple ALGUNO:
 

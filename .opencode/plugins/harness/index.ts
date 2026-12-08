@@ -20,7 +20,20 @@ export default Plugin.define({
     // Comandos base. La fuente de verdad del texto es `.opencode/commands/*.md`
     // de este repo; aquí se duplica a propósito para que el proyecto los tenga
     // sin copiar archivos. Si cambias un .md, actualiza su template aquí.
+    // Comandos: /plan, /aterrizar, /ejecutar, /revisar, /sync-modelos.
     await ctx.command.transform((editor) => {
+      editor.add({
+        name: "aterrizar",
+        description: "Aterriza un plan externo validándolo contra el repo",
+        execute: async ({ sessionID, prompt, delivery }) => {
+          await ctx.session.prompt({
+            ...prompt,
+            sessionID,
+            text: `Actúa en modo aterrizaje. Plan externo en ${prompt.text}:\n\n1. No implementes nada. No edites archivos.\n2. Extrae: objetivo, supuestos, archivos que dice tocar, APIs/patrones propuestos.\n3. Valida contra el repo (usa subagente \`explorar\` si existe): confirma cada archivo/ruta/API con archivo:línea. Lo no encontrado márcalo NO ENCONTRADO — posible alucinación, no lo inventes.\n4. Reporta: Veredicto (válido/parcial/inválido), tabla | Supuesto externo | Estado | evidencia |, Divergencias, Plan adaptado (pasos pequeños solo con lo verificado), Checkpoint (siguiente paso + sin verificar).\n5. Si hay backend, anticipa pasos de docs/backend-funnel.md (P9). Termina preguntando qué paso ejecuto con /ejecutar.`,
+            delivery,
+          })
+        },
+      })
       editor.add({
         name: "plan",
         description: "Plan breve antes de implementar",
