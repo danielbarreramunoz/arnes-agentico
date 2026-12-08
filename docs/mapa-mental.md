@@ -13,12 +13,11 @@ El flujo normal es **aterrizar → planificar → implementar → verificar → 
 
 1. **Aterrizar (`/aterrizar`)**: valida un plan externo contra el repo (usa `explorar`). No edita archivos. Devuelve veredicto válido/parcial/inválido + divergencias con evidencia `archivo:línea` + plan adaptado. Lo no encontrado se marca como posible alucinación, nunca se inventa.
 
-1. **Entender**: el orquestador inspecciona el contexto mínimo relevante. Puede usar `explorar`, que solo lee y busca; debe señalar lo que no encontró en lugar de inventarlo.
 2. **Planificar (`/plan`)**: explora lo mínimo necesario, propone pasos pequeños, riesgos y cómo verificar cada paso. No edita archivos y termina pidiendo qué paso ejecutar.
 3. **Implementar (`/ejecutar`)**: primero comprueba el entorno y el alcance; implementa solo lo pedido. Si supera 3 archivos, hay ambigüedad, cambia una API pública o incluye migración, presenta un plan breve y espera confirmación.
-4. **Verificar**: se delega a `verificar` cuando está disponible; es un worker de chequeos y no modifica código fuente. Si no está disponible, el orquestador ejecuta el chequeo mínimo y declara el fallback. Se corren build y tests del alcance; en frontend, `tsc --noEmit` es el mínimo si no hay suite.
+4. **Verificar**: se delega a `verificar` cuando está disponible; reporta en formato fijo build/tests/no-corrido/migraciones y no modifica código fuente. Si no está disponible, el orquestador ejecuta el chequeo mínimo y declara el fallback. Se corren build y tests del alcance; en frontend, `tsc --noEmit` es el mínimo si no hay suite.
 5. **Revisar (`/revisar`)**: examina `git diff` y `git status` sin modificar archivos. Reporta hallazgos concretos con severidad y `archivo:línea`, además de chequeos sugeridos y estado de migraciones.
-6. **Cerrar**: el reporte de `/ejecutar` resume cambios, verificación, chequeos omitidos, riesgos y migraciones. El campo de checkpoint deja el siguiente paso y el último error o chequeo pendiente para poder retomar; si terminó, lo dice explícitamente.
+6. **Cerrar (`/cerrar`)**: commit local pequeño + reporte de 5 líneas con checkpoint retomable. Nunca `git push` sin permiso (P7).
 
 ### Aprobaciones y límites
 
@@ -37,8 +36,8 @@ El flujo normal es **aterrizar → planificar → implementar → verificar → 
 
 ## Comandos, plugin y mantenimiento
 
-- El plugin `.opencode/plugins/harness/index.ts` inyecta la instrucción breve de contexto y registra `/plan`, `/aterrizar`, `/ejecutar`, `/revisar` y `/sync-modelos`.
-- `.opencode/commands/*.md` documenta los comandos; sus instrucciones también están duplicadas como plantillas dentro del plugin para que los proyectos las reciban al cargarlo. Al cambiar un comando, actualizar ambas representaciones y compararlas.
+- El plugin `.opencode/plugins/harness/index.ts` inyecta la instrucción breve de contexto y registra `/plan`, `/aterrizar`, `/ejecutar`, `/revisar`, `/cerrar` y `/sync-modelos`.
+- `.opencode/commands/*.md` documenta los comandos; sus instrucciones también están duplicadas como plantillas dentro del plugin para que los proyectos las reciban al cargarlo. Al cambiar un comando, actualizar ambas representaciones y correr `sh scripts/check-comandos.sh` (falla si un `.md` no tiene su `editor.add` o viceversa).
 - `explorar` y `verificar` se configuran como archivos de agente en `.opencode/agents/`; los proyectos los enlazan o copian según `README.md`.
 - El plugin actual no ejecuta tests automáticamente ni bloquea operaciones destructivas o `git push`: la verificación y las aprobaciones se solicitan mediante el workflow, y el proyecto puede añadir controles técnicos propios.
 - `/sync-modelos` revisa disponibilidad y propone diffs, pero no cambia modelos sin confirmación.

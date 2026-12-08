@@ -20,8 +20,20 @@ export default Plugin.define({
     // Comandos base. La fuente de verdad del texto es `.opencode/commands/*.md`
     // de este repo; aquí se duplica a propósito para que el proyecto los tenga
     // sin copiar archivos. Si cambias un .md, actualiza su template aquí.
-    // Comandos: /plan, /aterrizar, /ejecutar, /revisar, /sync-modelos.
+    // Comandos: /plan, /aterrizar, /ejecutar, /revisar, /cerrar, /sync-modelos.
     await ctx.command.transform((editor) => {
+      editor.add({
+        name: "cerrar",
+        description: "Cierra el ciclo con commit local y checkpoint retomable",
+        execute: async ({ sessionID, prompt, delivery }) => {
+          await ctx.session.prompt({
+            ...prompt,
+            sessionID,
+            text: `Cierra el trabajo actual sin pushear. Para ${prompt.text}:\n\n1. Revisa git status --short y git diff --stat. No incluyas secretos; si aparecen, avisa y detente.\n2. Exige reporte de verificación previo (de /ejecutar o verificar): build + tests + no corrido + migraciones. Si falta, corre el chequeo mínimo antes de commitear.\n3. Haz commit local pequeño y descriptivo. Nunca git push sin permiso (P7).\n4. Reporta: 1. Qué se commiteó: / 2. Cómo se verificó: / 3. Qué no se corrió y por qué: / 4. Checkpoint para retomar: / 5. Migraciones o pendientes:.`,
+            delivery,
+          })
+        },
+      })
       editor.add({
         name: "aterrizar",
         description: "Aterriza un plan externo validándolo contra el repo",

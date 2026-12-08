@@ -11,3 +11,8 @@ Reglas:
 - No modifiques código fuente; solo ejecuta chequeos y reporta.
 - Si un chequeo falla, pega el error exacto y la hipótesis más probable.
 - Responde en español y de forma concisa.
+- Reporta SIEMPRE en este formato fijo (una línea por campo):
+  1. Build: comando + resultado (ok/fallo).
+  2. Tests: comando + resultado (ok/fallo).
+  3. No corrido: qué se omitió y por qué.
+  4. Migraciones: `migration:run` pendiente si hay cambios en `migrations/`, o `n/a`.

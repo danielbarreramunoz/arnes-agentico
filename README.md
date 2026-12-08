@@ -10,7 +10,7 @@ de ningún dominio.
 | Arnés (este repo) | Proyecto (tu código) |
 |---|---|
 | `AGENTS.md` (principios) | Su propio `AGENTS.md` (stack, convenciones, secretos) |
-| Comandos base: `/plan`, `/aterrizar`, `/ejecutar`, `/revisar`, `/sync-modelos` (vía plugin) | Sus propios comandos en `.opencode/commands/` |
+| Comandos base: `/plan`, `/aterrizar`, `/ejecutar`, `/revisar`, `/cerrar`, `/sync-modelos` (vía plugin) | Sus propios comandos en `.opencode/commands/` |
 | Agentes `explorar`, `verificar` + `config/modelos.yaml` | Sus propios agentes/skills si necesita otros |
 | Plugin `harness` (hook de contexto) | Sus propios plugins/hooks de dominio |
 | `docs/ejemplos/` (plantillas para copiar) | Skills y hooks reales en `.opencode/` |
@@ -55,8 +55,8 @@ echo ".harness/" >> .gitignore
 }
 ```
 
-Esto da al proyecto: principios base + hook de contexto + los 5 comandos
-base (`/plan`, `/aterrizar`, `/ejecutar`, `/revisar`, `/sync-modelos`), sin duplicar
+Esto da al proyecto: principios base + hook de contexto + los 6 comandos
+base (`/plan`, `/aterrizar`, `/ejecutar`, `/revisar`, `/cerrar`, `/sync-modelos`), sin duplicar
 archivos. Los comandos llegan vía plugin; por eso no hay que copiar
 `.opencode/commands/`.
 
